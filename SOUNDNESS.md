@@ -2601,7 +2601,7 @@ The rule leaves out a step that passes that check and then fails on the charge f
 That charge adds 9000 for the write of the account (EIP-8038 §SELFDESTRUCT) and its state gas (EIP-8037), after the read of the beneficiary.
 SELFDESTRUCT pops one word and pushes none, so it cannot overflow the stack.
 `Logic.price_short_of_mload`, `Logic.price_short_of_mstore` and `Logic.price_short_of_mstore8` (`Proofs/Evm/Logic/FaultTables.lean`) are the rules for MLOAD, MSTORE and MSTORE8 with less gas than their price, with the one-counter meter.
-That price is `G_verylow` of 3 (Yellow Paper Appendix G) plus the price of the growth of memory to cover the word at the offset, or for MSTORE8 the byte (`C_mem`, Yellow Paper Appendix H.1).
+That price is `G_verylow` of 3 (Yellow Paper Appendix G) plus the price of the growth of memory to cover the word at the offset, or for MSTORE8 the byte (`extendMemory`, Yellow Paper Appendix H.1).
 The rules hold at every fork: the three opcodes exist from Frontier, and neither part of the price changes.
 The frame halts out of gas (Yellow Paper §9.4.2) and keeps its starting state and substate.
 `Logic.mloadStep_eq_error_of_gas_lt`, `Logic.mstoreStep_eq_error_of_gas_lt` and `Logic.mstore8Step_eq_error_of_gas_lt` (same file) state that the step fails out of gas, on its charge after its pops.
